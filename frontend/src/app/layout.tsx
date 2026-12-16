@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata = {
-  title: "JCPerez | Alquiler de Automóviles",
+  title: "Alquiler de Vehículos",
   description: "Sistema de gestión de alquiler de vehículos",
 };
 
