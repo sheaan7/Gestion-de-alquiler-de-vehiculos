@@ -1,7 +1,22 @@
+<img src="docs/logo.svg" width="96" height="96" alt="">
+
 # Gestión de Alquiler de Vehículos
 
-Sistema de alquiler de vehículos con arquitectura de microservicios.  
-Backend en **Python / FastAPI**, frontend en **Next.js 15**, enrutamiento con **nginx** y despliegue completo con **Docker Compose**.
+Aplicación web para llevar el día a día de una empresa de alquiler: flota, clientes, reservas, contratos, devoluciones y mantenimiento.
+
+![Panel principal con datos ficticios](docs/captura.webp)
+
+![Flota con la disponibilidad de cada vehículo](docs/flota.webp)
+
+**Qué resuelve**
+
+- Muestra qué vehículos están disponibles y cuáles no.
+- Impide alquilar un vehículo que ya está ocupado.
+- Convierte una reserva confirmada en un contrato.
+
+**Tecnología:** Next.js 15, FastAPI, MySQL, NGINX y Docker Compose.
+
+> Proyecto de demostración. Todavía no tiene inicio de sesión: no lo expongas a internet con datos reales.
 
 ## Arquitectura
 
@@ -23,7 +38,7 @@ Backend en **Python / FastAPI**, frontend en **Next.js 15**, enrutamiento con **
 Usuario → frontend:3000
            └─► gateway:8080 (nginx)
                  ├─► servicio-vehiculos:8001  (FastAPI + MySQL)
-                 ├─► servicio-operaciones:8002 (FastAPI, en memoria)
+                 ├─► servicio-operaciones:8002 (FastAPI + MySQL)
                  │         └─► servicio-vehiculos:8001  (valida disponibilidad y actualiza estado)
                  └─► servicio-clientes:8003   (FastAPI + MySQL)
 ```
@@ -65,7 +80,7 @@ El frontend actúa como proxy interno: las llamadas del navegador van a `/api/..
 ├── frontend/               # Next.js 15 (TypeScript, Tailwind CSS)
 ├── gateway/                # nginx reverse proxy
 ├── servicio-vehiculos/     # FastAPI + SQLAlchemy + MySQL
-├── servicio-operaciones/   # FastAPI (almacenamiento en memoria)
+├── servicio-operaciones/   # FastAPI + SQLAlchemy + MySQL
 ├── servicio-clientes/      # FastAPI + SQLAlchemy + MySQL
 ├── scripts/
 └── docs/
@@ -80,13 +95,11 @@ El frontend actúa como proxy interno: las llamadas del navegador van a `/api/..
 | `/admin` | CRUD completo de vehículos | Real |
 | `/operaciones` | Historial de alquileres y cancelaciones | Real |
 | `/clientes` | CRUD de clientes con búsqueda en tiempo real | Real |
-| `/contratos` | Contratos por estado, acción de devolución | Mock |
-| `/reservas` | Confirmar / cancelar reservas | Mock |
-| `/devoluciones` | Historial de devoluciones | Mock |
-| `/mantenimiento` | Registro y seguimiento de mantenimientos | Mock |
-| `/reportes` | Resumen financiero y ranking de vehículos | Mixto |
-
-> Los módulos marcados como **Mock** usan estado local tipado mientras no exista backend propio.
+| `/contratos` | Contratos por estado, acción de devolución | Real |
+| `/reservas` | Confirmar / cancelar reservas | Real |
+| `/devoluciones` | Historial de devoluciones | Real |
+| `/mantenimiento` | Registro y seguimiento de mantenimientos | Real |
+| `/reportes` | Resumen financiero y ranking de vehículos | Real |
 
 ## Requisitos previos
 
@@ -193,4 +206,11 @@ ports:
 
 ```bash
 docker logs <nombre-contenedor>
+```
+
+## Pruebas
+
+```bash
+cd frontend && npm ci && npm test
+cd ../servicio-clientes && pip install -r requirements.txt && python -m pytest
 ```

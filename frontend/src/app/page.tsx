@@ -82,15 +82,15 @@ export default function Dashboard() {
           )}
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-            <StatCard titulo="Vehículos en flota" valor={vehiculos.length} color="blue" />
-            <StatCard titulo="Disponibles" valor={disponibles} color="green" />
-            <StatCard titulo="No disponibles" valor={vehiculos.length - disponibles} color="indigo" />
-            <StatCard titulo="Alquileres activos" valor={confirmadas} color="amber" />
+            <StatCard titulo="Vehículos en flota" valor={vehiculos.length} />
+            <StatCard titulo="Disponibles" valor={disponibles} />
+            <StatCard titulo="No disponibles" valor={vehiculos.length - disponibles} />
+            <StatCard titulo="Alquileres activos" valor={confirmadas} />
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-            <StatCard titulo="Clientes activos" valor={clientesActivos} color="blue" />
-            <StatCard titulo="Contratos activos" valor={contratosActivos} color="amber" />
-            <StatCard titulo="Reservas pendientes" valor={reservasPendientes} color="indigo" />
+            <StatCard titulo="Clientes activos" valor={clientesActivos} />
+            <StatCard titulo="Contratos activos" valor={contratosActivos} />
+            <StatCard titulo="Reservas pendientes" valor={reservasPendientes} />
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
