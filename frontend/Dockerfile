@@ -18,5 +18,6 @@ ENV URL_GATEWAY=http://localhost:8080
 ENV HOSTNAME=0.0.0.0
 COPY --from=compilacion /app/.next/standalone ./
 COPY --from=compilacion /app/.next/static ./.next/static
+COPY --from=compilacion /app/public ./public
 EXPOSE 3000
 CMD ["node", "server.js"]
